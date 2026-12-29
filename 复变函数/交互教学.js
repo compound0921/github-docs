@@ -33,7 +33,7 @@
   if(page===0){
     const resume=document.querySelector('#resume-lesson');
     if(resume && state.records[state.current]?.started) {
-      resume.href='chapter-'+String(state.current).padStart(2,'0')+'.html';
+      resume.href=["01-复数的开方.html", "02-可导与解析.html", "03-柯西积分.html", "04-级数与洛朗展开.html", "05-奇点与留数.html", "06-共形映射.html", "07-傅里叶变换.html", "08-拉普拉斯变换.html"][Math.max(0,Math.min(7,Number(state.current)-1))];
       resume.textContent='继续第 '+state.current+' 章 →';
     }
     setProgress();
