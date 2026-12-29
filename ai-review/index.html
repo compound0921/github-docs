@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="人工智能基础与应用第一轮复习教程，25页、22个知识点，包含考试例题、LaTeX公式和自测。">
+<title>人工智能基础与应用｜第一轮复习</title>
+<style>
+:root{color-scheme:light;--ink:#101929;--navy:#102b55;--blue:#1459a0;--pale:#e6f1ff;--line:#b8cbe1}
+*{box-sizing:border-box}body{margin:0;background:#f7f9fc;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:850px;margin:auto;padding:24px 20px 48px}a{color:var(--blue);text-decoration:none}
+header{background:white;border:1px solid var(--line);border-radius:16px;padding:28px;margin:20px 0 24px}
+.kicker{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.08em}
+h1{color:var(--navy);font-size:clamp(27px,5vw,38px);line-height:1.2;margin:10px 0}
+h2{color:var(--navy);font-size:20px;margin:24px 0 10px}
+p{margin:7px 0 16px}.note{font-size:14px;color:#485669}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.button{display:inline-block;border:1px solid var(--blue);border-radius:9px;padding:11px 17px;font-weight:700;background:white}
+.primary{background:var(--navy);color:white;border-color:var(--navy)}
+.rows{display:grid;gap:8px}
+.rows a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:14px;color:var(--ink)}
+.rows a:hover,.rows a:focus-visible{background:var(--pale);outline:2px solid var(--blue)}
+.num{color:var(--blue);font-weight:800;font-variant-numeric:tabular-nums;min-width:26px}
+.page{margin-left:auto;color:#415f81;white-space:nowrap;font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:12px;color:#485669;font-size:13px}
+@media(max-width:520px){main{padding:16px 12px 30px}header{padding:20px}.rows a{padding:11px 10px;gap:8px}.page{font-size:12px}}
+</style>
+</head>
+<body><main>
+<a href="../study-index.html">← 学习资料总览</a>
+<header><span class="kicker">人工智能 · 期末复习</span><h1>人工智能基础与应用</h1><p>第一轮完整复习教程 · 25 页 · 22 个知识点</p><p class="note">根据复习大纲、课堂课件与 A 卷考查内容整理。黑白高对比正文、矢量公式、例题步骤和自测答案。每节按目标、原理、做法逐步学习。</p><div class="actions"><a class="button primary" href="first-pass.pdf">打开完整 PDF</a><a class="button" href="first-pass.pdf" download="人工智能-第一轮完整复习教程.pdf">下载 PDF</a></div></header>
+<h2>学习目录</h2>
+<p class="note">点击章节打开 PDF 对应页；部分手机阅读器可能从第一页打开，可按标注页码跳转。</p>
+<div class="rows" id="toc"></div>
+<noscript><p><a href="first-pass.pdf">直接阅读完整教程</a></p></noscript>
+<footer>仅提供整理后的学习教程，未上传原始课堂课件、试卷扫描及群聊图片。</footer>
+<script>
+const lessons=[
+"复习路线","人工智能、机器学习与神经网络","数据怎样进入模型","学习、泛化、过拟合与欠拟合","如何评价模型性能","线性回归与最小二乘","最小二乘的矩阵做法与真题","二次多项式拟合","岭回归、偏差方差与递归最小二乘","感知机与激活函数","两层网络前向计算与 Delta 更新","BP 反向传播","随机学习与 SCN","SCN 与 BP：分析题五点答法","深度学习与自编码器","堆叠自编码器与卷积网络","RNN、回声状态网络与时序建模","模糊集合与隶属函数","Mamdani 模糊推理","Sugeno 模糊推理：A 卷综合题","遗传算法 GA","工业智能控制与逆动力学","在线学习损失函数","A 卷大题答题模板","自测题答案与纠错"];
+const toc=document.querySelector('#toc');
+for(let i=0;i<lessons.length;i++){const a=document.createElement('a');a.href='first-pass.pdf#page='+(i+1);const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');const t=document.createElement('span');t.textContent=lessons[i];const p=document.createElement('span');p.className='page';p.textContent='第 '+(i+1)+' 页 →';a.append(n,t,p);toc.append(a)}
+</script>
+</main></body></html>
