@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="学习资料文件目录">
+<link rel="canonical" href="https://compound0921.github.io/github-docs/">
+<title>学习资料目录</title>
+<style>
+:root{color-scheme:light;--ink:#172132;--muted:#536174;--blue:#20578b;--border:#dce3eb;--hover:#e8f3fc}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fc;color:var(--ink);font:15px/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:27px 24px 32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h1{margin:0;font-size:24px;font-weight:650;letter-spacing:.4px;color:#173b62}
+a{color:inherit;text-decoration:none}
+.repository{font-size:13px;color:var(--blue);white-space:nowrap}
+.repository:hover{text-decoration:underline}
+.explorer{background:white;border:1px solid #cbd7e5;border-radius:6px;overflow:hidden}
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;gap:10px;background:#eef5fc;border-bottom:1px solid var(--border)}
+.path{display:flex;align-items:center;gap:8px;font-size:14px;color:#294965}
+.path .icon{width:19px;height:19px}
+button{font:inherit;font-size:13px;cursor:pointer;color:var(--blue);border:0;background:transparent;padding:5px 6px;border-radius:3px}
+button:hover{background:#dceaf7}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #1b64a6;outline-offset:-2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 100px 72px;align-items:center;gap:12px;padding:11px 16px;min-height:46px;border-bottom:1px solid #e5ebf2}
+.columns{min-height:37px;padding-top:7px;padding-bottom:7px;color:#536174;font-size:12px;background:#fbfcfe}
+.file-name{min-width:0;display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.icon{flex:none;width:21px;height:21px;vertical-align:middle}
+.icon.folder{color:#2b659e}.icon.file{color:#587391}.icon.pdf{color:#aa3838}
+summary{cursor:pointer;list-style:none;font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+.chevron{flex:none;width:7px;height:7px;border-right:1.6px solid #657b8e;border-bottom:1.6px solid #657b8e;transform:rotate(-45deg);margin-right:3px;transition:transform .12s}
+details[open]>summary .chevron{transform:rotate(45deg);margin-top:-3px}
+details[open]>summary{background:#f4f8fd}
+summary:hover,.document:hover{background:var(--hover)!important}
+.type,.count{font-size:13px;color:var(--muted);font-weight:400}
+.count{text-align:right}
+.document{padding-left:45px;font-size:14px}
+.document .file-name{padding-left:13px;border-left:1px solid #dce6ef}
+.children>.folder-group{padding-left:18px}
+#directory-tree>.document{padding-left:27px}
+#directory-tree>.document .file-name{border-left:0;padding-left:0}
+.status{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;color:var(--muted);font-size:12px;background:#fbfcff}
+@media(max-width:560px){
+main{padding:16px 12px}header{margin-bottom:12px}h1{font-size:21px}
+.row{grid-template-columns:minmax(0,1fr) 58px;gap:8px;padding:10px 12px;min-height:45px}
+.columns{min-height:34px;padding-top:6px;padding-bottom:6px}
+.row .count{display:none}
+.file-name{gap:8px}
+.document{padding-left:30px;font-size:14px}
+.children>.folder-group{padding-left:12px}
+#directory-tree>.document{padding-left:22px}
+.document .file-name{padding-left:8px;gap:7px}
+.type{text-align:right;font-size:12px}
+.status,.toolbar{padding-left:12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){.chevron{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 5.5h7l2 2.5h10v12h-19z" fill="#cbe1f5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 9h19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2.5h9l5 5V21.5H5z" fill="#f4f8fc" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 2.5v5h5M8.5 12h7M8.5 15.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="pdf" viewBox="0 0 24 24"><path d="M5 2.5h9l5 5V21.5H5z" fill="#fff5f4" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 2.5v5h5M8 16.5l3-6 3.2 6M9.2 14h3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+</svg>
+<main>
+<header><h1>学习资料目录</h1><a class="repository" href="https://github.com/compound0921/github-docs">GitHub 仓库 ↗</a></header>
+<section class="explorer" aria-label="文件目录">
+<div class="toolbar"><span class="path"><svg class="icon folder" aria-hidden="true"><use href="#folder"/></svg><span>github-docs /</span></span><button id="expand" type="button" hidden>展开全部</button></div>
+<div class="row columns"><span>名称</span><span>类型</span><span class="count">数量</span></div>
+<div id="directory-tree" aria-live="polite"></div>
+<div id="directory-status" class="status"><span>正在读取目录…</span><span>点击文件夹展开</span></div>
+</section>
+<noscript><p>文件夹折叠需要 JavaScript。也可以直接浏览 <a href="https://github.com/compound0921/github-docs">GitHub 文件目录</a>。</p></noscript>
+</main>
+<!-- 文件清单由 GitHub Pages 每次构建自动生成，无需手动编辑文件路径。 -->
+<template id="directory-manifest">
+{% for item in site.static_files %}
+<a data-source="{{ item.path | escape }}" href="{{ item.path | relative_url | escape }}"></a>
+{% endfor %}
+{% for item in site.pages %}
+<a data-source="{{ item.path | escape }}" href="{{ item.url | relative_url | escape }}"></a>
+{% endfor %}
+</template>
+<script>
+(function(){
+'use strict';
+const root = {folders:new Map(),files:[]};
+const collator = new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});
+const excludeRoot = new Set(['index.html','学习资料总览.html','404.html','robots.txt','sitemap.xml','CNAME','Gemfile','Gemfile.lock']);
+const excludeExt = new Set(['css','scss','sass','js','mjs','cjs','ts','map','yml','yaml','toml']);
+const seen = new Set();
+function element(tag,cls,text){
+ const node=document.createElement(tag);
+ if(cls) node.className=cls;
+ if(text!==undefined) node.textContent=text;
+ return node;
+}
+function icon(id){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','icon '+id);svg.setAttribute('aria-hidden','true');
+ const use=document.createElementNS('http://www.w3.org/2000/svg','use');
+ use.setAttribute('href','#'+id);svg.append(use);return svg;
+}
+function eligible(parts){
+ if(!parts.length || parts.some(p=>!p || p.startsWith('.') || p.startsWith('_'))) return false;
+ const name=parts[parts.length-1];
+ const ext=name.includes('.')?name.split('.').pop().toLowerCase():'';
+ return !(parts.length===1 && excludeRoot.has(name)) && !excludeExt.has(ext);
+}
+for(const a of document.getElementById('directory-manifest').content.querySelectorAll('a[data-source]')){
+ const source=(a.dataset.source||'').replace(/^\/+|\/+$/g,'');
+ const parts=source.split('/');
+ if(!eligible(parts)||seen.has(source)) continue;
+ const destination=a.getAttribute('href');
+ if(!destination) continue;
+ let url;try{url=new URL(destination,location.href);}catch{continue;}
+ if(url.origin!==location.origin || !url.pathname.startsWith('/github-docs/')) continue;
+ seen.add(source);
+ let dir=root;
+ for(const name of parts.slice(0,-1)){
+  if(!dir.folders.has(name)) dir.folders.set(name,{folders:new Map(),files:[]});
+  dir=dir.folders.get(name);
+ }
+ const name=parts.at(-1);
+ const ext=name.includes('.')?name.split('.').pop().toUpperCase():'文件';
+ dir.files.push({name,url:url.href,ext});
+}
+const groups=[];
+function countFiles(dir){
+ let total=dir.files.length;
+ for(const child of dir.folders.values())total+=countFiles(child);
+ return total;
+}
+function countFolders(dir){
+ let total=dir.folders.size;
+ for(const child of dir.folders.values())total+=countFolders(child);
+ return total;
+}
+function render(dir,parent){
+ for(const [name,child] of [...dir.folders.entries()].sort((a,b)=>collator.compare(a[0],b[0]))){
+  const group=element('details','folder-group');
+  const summary=element('summary','row');
+  const fileName=element('span','file-name');
+  const arrow=element('span','chevron');arrow.setAttribute('aria-hidden','true');
+  fileName.append(arrow,icon('folder'),element('span','',name));
+  summary.append(fileName,element('span','type','文件夹'),element('span','count',countFiles(child)+' 项'));
+  const children=element('div','children');
+  group.append(summary,children);parent.append(group);groups.push(group);
+  render(child,children);
+ }
+ const priority=f=>/^((课程|复习|学习)目录|index)\./i.test(f.name)?0:1;
+ for(const file of [...dir.files].sort((a,b)=>priority(a)-priority(b)||collator.compare(a.name,b.name))){
+  const anchor=element('a','row document');anchor.href=file.url;
+  const fileName=element('span','file-name');
+  fileName.append(icon(file.ext==='PDF'?'pdf':'file'),element('span','',file.name));
+  anchor.append(fileName,element('span','type',file.ext),element('span','count','—'));
+  parent.append(anchor);
+ }
+}
+const tree=document.getElementById('directory-tree');
+render(root,tree);
+const status=document.getElementById('directory-status');
+status.firstElementChild.textContent=countFolders(root)+' 个文件夹 · '+countFiles(root)+' 份文档';
+const expand=document.getElementById('expand');
+expand.hidden=groups.length===0;
+function sync(){expand.textContent=groups.every(g=>g.open)?'收起全部':'展开全部';}
+expand.addEventListener('click',()=>{const open=!groups.every(g=>g.open);groups.forEach(g=>{g.open=open});sync()});
+groups.forEach(g=>g.addEventListener('toggle',sync));
+sync();
+})();
+</script>
+</body>
+</html>
