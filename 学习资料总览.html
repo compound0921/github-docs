@@ -1,10 +1,96 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="已公开发布的学习资料：复变函数、模电、国际交流英语与人工智能。"><title>学习资料总览</title><link rel="stylesheet" href="./复变函数/教程样式.css"></head>
-<body><main class="shell">
-<header class="hero"><span class="tag">GitHub Pages · 学习资料</span><h1>学习资料总览</h1><p>这里收录这个站点已公开的学习文档。按课程找，点进去直接读。</p></header>
-<h2 id="math">数学</h2><nav class="chapter-table" aria-labelledby="math"><a href="./复变函数/课程目录.html"><span class="num">01</span><span><b>复变函数与积分变换 B</b><small>八章独立页面，分步例题和互动讲解</small></span><span class="flag">教程 →</span></a></nav>
-<h2 id="ee">电子技术</h2><nav class="chapter-table" aria-labelledby="ee"><a href="./模拟电子技术/2023-2024模电A卷逐题解析.html"><span class="num">02</span><span><b>2023–2024 模拟电子技术 A 卷逐题解析</b><small>题型、解题步骤和公式</small></span><span class="flag">解析 →</span></a></nav>
-<h2 id="eng">国际交流英语</h2><nav class="chapter-table" aria-labelledby="eng"><a href="./国际交流英语/课文中英对照.html"><span class="num">03</span><span><b>Text A 中英对照</b><small>六个单元的对照阅读</small></span><span class="flag">阅读 →</span></a><a href="./国际交流英语/单词背诵.html"><span class="num">04</span><span><b>Unit 1–6 单词背诵</b><small>按单元复习词汇</small></span><span class="flag">词汇 →</span></a></nav>
-<h2 id="ai">人工智能</h2><nav class="chapter-table" aria-labelledby="ai"><a href="./人工智能/复习目录.html"><span class="num">05</span><span><b>人工智能基础与应用第一轮复习</b><small>25 页 · 22 个知识点 · LaTeX 高对比 PDF、目录与自测</small></span><span class="flag">教程 →</span></a></nav>
-<footer>只列已公开上线的页面，不包含仅在聊天中分享的文件。</footer>
-</main></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="学习资料文件目录">
+<link rel="canonical" href="https://compound0921.github.io/github-docs/">
+<title>学习资料目录</title>
+<style>
+:root{color-scheme:light;--ink:#172132;--muted:#536174;--blue:#20578b;--border:#dce3eb;--hover:#e8f3fc}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fc;color:var(--ink);font:15px/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:27px 24px 32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h1{margin:0;font-size:24px;font-weight:650;letter-spacing:.4px;color:#173b62}
+a{color:inherit;text-decoration:none}
+.repository{font-size:13px;color:var(--blue);white-space:nowrap}
+.repository:hover{text-decoration:underline}
+.explorer{background:white;border:1px solid #cbd7e5;border-radius:6px;overflow:hidden}
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;gap:10px;background:#eef5fc;border-bottom:1px solid var(--border)}
+.path{display:flex;align-items:center;gap:8px;font-size:14px;color:#294965}
+.path .icon{width:19px;height:19px}
+button{font:inherit;font-size:13px;cursor:pointer;color:var(--blue);border:0;background:transparent;padding:5px 6px;border-radius:3px}
+button:hover{background:#dceaf7}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #1b64a6;outline-offset:-2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 100px 72px;align-items:center;gap:12px;padding:11px 16px;min-height:46px;border-bottom:1px solid #e5ebf2}
+.columns{min-height:37px;padding-top:7px;padding-bottom:7px;color:#536174;font-size:12px;background:#fbfcfe}
+.file-name{min-width:0;display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.icon{flex:none;width:21px;height:21px;vertical-align:middle}
+.icon.folder{color:#2b659e}.icon.file{color:#587391}.icon.pdf{color:#aa3838}
+summary{cursor:pointer;list-style:none;font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+.chevron{flex:none;width:7px;height:7px;border-right:1.6px solid #657b8e;border-bottom:1.6px solid #657b8e;transform:rotate(-45deg);margin-right:3px;transition:transform .12s}
+details[open]>summary .chevron{transform:rotate(45deg);margin-top:-3px}
+details[open]>summary{background:#f4f8fd}
+summary:hover,.document:hover{background:var(--hover)!important}
+.type,.count{font-size:13px;color:var(--muted);font-weight:400}
+.count{text-align:right}
+.document{padding-left:45px;font-size:14px}
+.document .file-name{padding-left:13px;border-left:1px solid #dce6ef}
+.status{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;color:var(--muted);font-size:12px;background:#fbfcff}
+@media(max-width:560px){
+main{padding:16px 12px}header{margin-bottom:12px}h1{font-size:21px}
+.row{grid-template-columns:minmax(0,1fr) 58px;gap:8px;padding:10px 12px;min-height:45px}
+.columns{min-height:34px;padding-top:6px;padding-bottom:6px}
+.row .count{display:none}
+.file-name{gap:8px}
+.document{padding-left:30px;font-size:14px}
+.document .file-name{padding-left:8px;gap:7px}
+.type{text-align:right;font-size:12px}
+.status,.toolbar{padding-left:12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){.chevron{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 5.5h7l2 2.5h10v12h-19z" fill="#cbe1f5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 9h19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2.5h9l5 5V21.5H5z" fill="#f4f8fc" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 2.5v5h5M8.5 12h7M8.5 15.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="pdf" viewBox="0 0 24 24"><path d="M5 2.5h9l5 5V21.5H5z" fill="#fff5f4" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 2.5v5h5M8 16.5l3-6 3.2 6M9.2 14h3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+</svg>
+<main>
+<header><h1>学习资料目录</h1><a class="repository" href="https://github.com/compound0921/github-docs">GitHub 仓库 ↗</a></header>
+<section class="explorer" aria-label="文件目录">
+<div class="toolbar"><span class="path"><svg class="icon folder" aria-hidden="true"><use href="#folder"/></svg><span>github-docs /</span></span><button id="expand" type="button" hidden>展开全部</button></div>
+<div class="row columns"><span>名称</span><span>类型</span><span class="count">数量</span></div>
+<details class="folder-group"><summary class="row"><span class="file-name"><span class="chevron" aria-hidden="true"></span><svg class="icon folder" aria-hidden="true"><use href="#folder"/></svg><span>人工智能</span></span><span class="type">文件夹</span><span class="count">2 项</span></summary><div class="children"><a class="row document" href="./%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>复习目录.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-%E7%AC%AC%E4%B8%80%E8%BD%AE%E5%AE%8C%E6%95%B4%E5%A4%8D%E4%B9%A0%E6%95%99%E7%A8%8B.pdf"><span class="file-name"><svg class="icon pdf" aria-hidden="true"><use href="#pdf"/></svg><span>人工智能-第一轮完整复习教程.pdf</span></span><span class="type">PDF</span><span class="count">—</span></a></div></details>
+<details class="folder-group"><summary class="row"><span class="file-name"><span class="chevron" aria-hidden="true"></span><svg class="icon folder" aria-hidden="true"><use href="#folder"/></svg><span>国际交流英语</span></span><span class="type">文件夹</span><span class="count">2 项</span></summary><div class="children"><a class="row document" href="./%E5%9B%BD%E9%99%85%E4%BA%A4%E6%B5%81%E8%8B%B1%E8%AF%AD/%E8%AF%BE%E6%96%87%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>课文中英对照.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%9B%BD%E9%99%85%E4%BA%A4%E6%B5%81%E8%8B%B1%E8%AF%AD/%E5%8D%95%E8%AF%8D%E8%83%8C%E8%AF%B5.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>单词背诵.html</span></span><span class="type">HTML</span><span class="count">—</span></a></div></details>
+<details class="folder-group"><summary class="row"><span class="file-name"><span class="chevron" aria-hidden="true"></span><svg class="icon folder" aria-hidden="true"><use href="#folder"/></svg><span>复变函数</span></span><span class="type">文件夹</span><span class="count">10 项</span></summary><div class="children"><a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/%E8%AF%BE%E7%A8%8B%E7%9B%AE%E5%BD%95.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>课程目录.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/01-%E5%A4%8D%E6%95%B0%E7%9A%84%E5%BC%80%E6%96%B9.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>01-复数的开方.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/02-%E5%8F%AF%E5%AF%BC%E4%B8%8E%E8%A7%A3%E6%9E%90.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>02-可导与解析.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/03-%E6%9F%AF%E8%A5%BF%E7%A7%AF%E5%88%86.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>03-柯西积分.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/04-%E7%BA%A7%E6%95%B0%E4%B8%8E%E6%B4%9B%E6%9C%97%E5%B1%95%E5%BC%80.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>04-级数与洛朗展开.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/05-%E5%A5%87%E7%82%B9%E4%B8%8E%E7%95%99%E6%95%B0.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>05-奇点与留数.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/06-%E5%85%B1%E5%BD%A2%E6%98%A0%E5%B0%84.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>06-共形映射.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/07-%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>07-傅里叶变换.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/08-%E6%8B%89%E6%99%AE%E6%8B%89%E6%96%AF%E5%8F%98%E6%8D%A2.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>08-拉普拉斯变换.html</span></span><span class="type">HTML</span><span class="count">—</span></a>
+<a class="row document" href="./%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0/%E6%9F%AF%E8%A5%BF%E7%A7%AF%E5%88%86%E5%85%AC%E5%BC%8F%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>柯西积分公式互动课件.html</span></span><span class="type">HTML</span><span class="count">—</span></a></div></details>
+<details class="folder-group"><summary class="row"><span class="file-name"><span class="chevron" aria-hidden="true"></span><svg class="icon folder" aria-hidden="true"><use href="#folder"/></svg><span>模拟电子技术</span></span><span class="type">文件夹</span><span class="count">1 项</span></summary><div class="children"><a class="row document" href="./%E6%A8%A1%E6%8B%9F%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF/2023-2024%E6%A8%A1%E7%94%B5A%E5%8D%B7%E9%80%90%E9%A2%98%E8%A7%A3%E6%9E%90.html"><span class="file-name"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><span>2023-2024模电A卷逐题解析.html</span></span><span class="type">HTML</span><span class="count">—</span></a></div></details>
+<div class="status"><span>4 个文件夹 · 15 份文档</span><span>点击文件夹展开</span></div>
+</section>
+</main>
+<script>
+const groups=[...document.querySelectorAll('.folder-group')];
+const expand=document.getElementById('expand');
+expand.hidden=false;
+function sync(){expand.textContent=groups.every(g=>g.open)?'收起全部':'展开全部';}
+expand.addEventListener('click',()=>{const shouldOpen=!groups.every(g=>g.open);groups.forEach(g=>{g.open=shouldOpen});sync()});
+groups.forEach(g=>g.addEventListener('toggle',sync));
+sync();
+</script>
+</body>
+</html>
